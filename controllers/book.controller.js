@@ -24,7 +24,7 @@ export const getAll = async (req, res) => {
         if (category_id) {
             where.category_id = parseInt(category_id);
         }
-
+// Récupérer les livres avec les catégories associées
         const { count, rows } = await Book.findAndCountAll({
             where,
             include: [{ model: Category, as: 'category', attributes: ['id', 'name'] }],

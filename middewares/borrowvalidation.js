@@ -8,10 +8,10 @@ export const borrowSchema = Joi.object({
     book_id: Joi.number().integer().required().messages({
         'any.required': 'Le livre est obligatoire',
     }),
-    due_date: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).required().messages({
-        'any.required': 'La date de retour prévue est obligatoire',
-        'string.pattern.base': 'La date doit être au format YYYY-MM-DD',
-    }),
+    due_date: Joi.date().iso().required().messages({
+    'any.required': 'La date de retour prévue est obligatoire',
+    'date.format': 'La date doit être au format YYYY-MM-DD',
+}),
 });
 
 export const validateBorrow = validateData(borrowSchema);

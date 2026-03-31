@@ -17,7 +17,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 
-// ─── Sécurité ─────────────────────────────────────────────────────────────────
+// Sécurité  
 app.use(helmet());
 app.use(cors());
 app.use(rateLimit({
@@ -26,19 +26,14 @@ app.use(rateLimit({
     message: { message: 'Trop de requêtes, réessayez dans 15 minutes.' },
 }));
 
-// ─── Middlewares globaux ───────────────────────────────────────────────────────
+// Middlewares globaux 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Servir les images uploadées
 app.use('/uploads', express.static(join(__dirname, 'uploads')));
 
-// ─── Route de test ────────────────────────────────────────────────────────────
-app.get('/', (req, res) => {
-    return res.status(200).json({ message: '✅ API Bibliothèque opérationnelle', version: '1.0.0' });
-});
-
-// ─── Routes ───────────────────────────────────────────────────────────────────
+//  Routes 
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/books', bookRoutes);
@@ -46,12 +41,12 @@ app.use('/api/members', memberRoutes);
 app.use('/api/borrows', borrowRoutes);
 app.use('/api/stats', statsRoutes);
 
-// ─── 404 handler ──────────────────────────────────────────────────────────────
+// 404 handler 
 app.use((req, res) => {
     return res.status(404).json({ message: 'Route introuvable' });
 });
 
-// ─── Error handler global ─────────────────────────────────────────────────────
+// Error handler global 
 app.use((err, req, res, next) => {
     console.error(err.stack);
     return res.status(500).json({ message: 'Erreur interne du serveur', error: err.message });

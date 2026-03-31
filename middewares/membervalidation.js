@@ -11,7 +11,7 @@ export const memberSchema = Joi.object({
     email: Joi.string().email().allow('', null).optional(),
     phone: Joi.string().max(20).allow('', null).optional(),
     address: Joi.string().max(500).allow('', null).optional(),
-    membership_date: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).allow('', null).optional(),
+    membership_date: Joi.date().iso().allow(null).optional(),
     status: Joi.string().valid('active', 'inactive').optional(),
 });
 
@@ -21,7 +21,7 @@ export const memberUpdateSchema = Joi.object({
     email: Joi.string().email().allow('', null).optional(),
     phone: Joi.string().max(20).allow('', null).optional(),
     address: Joi.string().max(500).allow('', null).optional(),
-    membership_date: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).allow('', null).optional(),
+    membership_date: Joi.date().iso().optional(),
     status: Joi.string().valid('active', 'inactive').optional(),
 });
 

@@ -6,7 +6,7 @@ import bcrypt from 'bcrypt';
 dotenv.config();
 
 sequelize
-    .sync({ alter: true })
+    .sync({ alter: true  })
     .then(async () => {
         console.log('✅ Base de données synchronisée');
 
